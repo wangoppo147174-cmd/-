@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>美妆检测助手 - 智能妆容分析</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=PingFang+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-paint-brush"></i>
+                <span class="logo-text">美妆检测助手</span>
+            </div>
+            <div class="user-menu">
+                <button class="btn-icon" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+        <!-- 欢迎横幅 -->
+        <section class="welcome-banner">
+            <div class="banner-content">
+                <h1 class="banner-title">发现你的妆容魅力</h1>
+                <p class="banner-subtitle">上传素颜与妆后照片，AI智能分析妆容变化，提升化妆技巧</p>
+                <div class="banner-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">7.7</span>
+                        <span class="stat-label">平均变化指数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">24</span>
+                        <span class="stat-label">已分析照片</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">92%</span>
+                        <span class="stat-label">准确率</span>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-decoration">
+                <div class="decoration-circle circle-1"></div>
+                <div class="decoration-circle circle-2"></div>
+                <div class="decoration-circle circle-3"></div>
+            </div>
+        </section>
+
+        <!-- 上传区域 -->
+        <section class="upload-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    上传照片
+                </h2>
+                <p class="section-subtitle">支持批量上传素颜照和妆后照，建议使用正面清晰照片</p>
+            </div>
+            
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-content">
+                    <i class="fas fa-images upload-icon"></i>
+                    <h3 class="upload-title">拖放照片到这里</h3>
+                    <p class="upload-subtitle">或点击选择文件</p>
+                    <p class="upload-hint">支持 JPG、PNG 格式，单张最大 10MB</p>
+                    <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                    <button class="btn-primary" id="selectFilesBtn">
+                        <i class="fas fa-folder-open"></i>
+                        选择照片
+                    </button>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">上传中...</p>
+                </div>
+            </div>
+
+            <!-- 上传类型选择 -->
+            <div class="upload-type-selector">
+                <div class="type-option active" data-type="both">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>素颜+妆后</span>
+                </div>
+                <div class="type-option" data-type="bareface">
+                    <i class="fas fa-user"></i>
+                    <span>仅素颜</span>
+                </div>
+                <div class="type-option" data-type="makeup">
+                    <i class="fas fa-sparkles"></i>
+                    <span>仅妆后</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 图片预览区 -->
+        <section class="preview-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-eye"></i>
+                    照片预览
+                </h2>
+                <div class="section-actions">
+                    <button class="btn-secondary" id="clearAllBtn">
+                        <i class="fas fa-trash-alt"></i>
+                        清空全部
+                    </button>
+                </div>
+            </div>
+            
+            <div class="preview-container" id="previewContainer">
+                <div class="empty-preview">
+                    <i class="fas fa-image"></i>
+                    <p>暂无照片，请先上传照片</p>
+                </div>
+                <!-- 图片预览将通过JavaScript动态添加 -->
+            </div>
+        </section>
+
+        <!-- 分析按钮 -->
+        <div class="analyze-section">
+            <button class="btn-analyze" id="analyzeBtn" disabled>
+                <i class="fas fa-magic"></i>
+                开始智能分析
+                <span class="analyze-hint">请先上传素颜照和妆后照</span>
+            </button>
+        </div>
+
+        <!-- 结果展示区（占位内容） -->
+        <section class="results-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    分析结果
+                </h2>
+                <p class="section-subtitle">基于AI视觉技术，多维度评估妆容变化</p>
+            </div>
+            
+            <div class="results-placeholder" id="resultsPlaceholder">
+                <div class="placeholder-content">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>等待分析结果</h3>
+                    <p>上传照片并点击"开始智能分析"按钮，系统将生成详细的分析报告</p>
+                </div>
+                
+                <!-- 示例结果（默认隐藏，分析后显示） -->
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    <!-- 结果将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航栏 -->
+    <footer class="footer">
+        <div class="footer-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>历史</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>统计</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- 设置面板（隐藏） -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>设置</h3>
+            <button class="btn-close" id="closeSettingsBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <label>分析精度</label>
+                <select>
+                    <option>标准模式</option>
+                    <option>精细模式</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>自动保存报告</label>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 遮罩层 -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
